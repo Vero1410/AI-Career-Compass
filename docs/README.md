@@ -2,11 +2,52 @@
 
 ## 🎯 Project Overview
 
-AI Career Compass is a full-stack AI-powered career guidance platform that analyzes student data and recommends personalized career paths aligned with real-time job market trends.
+AI Career Compass is a full-stack AI-powered career guidance platform designed to help students and professionals make informed career decisions. The application analyzes a user's skills, interests, education, and assessment results to generate personalized career recommendations, identify skill gaps, and create learning roadmaps
 
-## 🏗️ Architecture
+## ✨ Key Features
 
-### Tech Stack
+🔐 Authentication
+- Secure User Registration
+- User Login
+- JWT Authentication
+- Session Management
+
+👤 Profile Management
+- Update Profile
+- Manage Skills
+- Education Details
+- Career Interests
+
+🤖 AI Career Recommendation
+- AI-based Career Suggestions
+- Personalized Recommendations
+- Interest Matching
+
+📊 Skill Assessment
+- Career Assessment Tests
+- Performance Analysis
+- Skill Evaluation
+- Career Compatibility Score
+
+📈 Skill Gap Analysis
+- Missing Skills Detection
+- Career Requirement Comparison
+- Learning Recommendations
+- Progress Tracking
+
+🛣 Personalized Learning Roadmap
+- Step-by-step Learning Path
+- Recommended Technologies
+- Skill Timeline
+- Goal Tracking
+
+📊 Analytics Dashboard
+- Assessment Reports
+- Recommendation History
+- User Progress
+- Career Insights
+
+## Tech Stack
 
 - **Backend API Gateway**: Node.js + Express
 - **ML Service**: Python + FastAPI
@@ -15,7 +56,7 @@ AI Career Compass is a full-stack AI-powered career guidance platform that analy
 - **ML Models**: TensorFlow / PyTorch
 - **Containerization**: Docker & Docker Compose
 
-### System Architecture
+## System Architecture
 
 ```
 ┌─────────────────────────────────┐
@@ -107,26 +148,49 @@ ai-career-compass/
 ├── docker-compose.yml             # Docker composition
 └── .gitignore
 ```
+## 💻 Workflow
+
+```text
+User Login
+     │
+     ▼
+Career Assessment
+     │
+     ▼
+Skill Analysis
+     │
+     ▼
+AI Recommendation
+     │
+     ▼
+Skill Gap Analysis
+     │
+     ▼
+Learning Roadmap
+     │
+     ▼
+Analytics Dashboard
+```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-
+```
 - Node.js 18+
 - Python 3.11+
 - PostgreSQL 15+
 - Docker & Docker Compose (optional)
 
 ### Setup Instructions
+```
 
-#### 1. Clone Repository
-
+#### Clone Repository
 ```bash
 git clone <repository-url>
 cd ai-career-compass
 ```
 
-#### 2. Database Setup
+####  Database Setup
 
 ```bash
 # Create PostgreSQL database
@@ -141,8 +205,8 @@ cd ../seeds
 python seed_data.py
 ```
 
-#### 3. Backend Setup
-
+#### Backend Setup
+```
 ##### API Gateway (Node.js)
 
 ```bash
@@ -175,7 +239,7 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 # Server runs on http://localhost:8000
 ```
 
-#### 4. Frontend Setup
+#### Frontend Setup
 
 ```bash
 cd frontend
@@ -205,259 +269,51 @@ docker-compose up --build
 ```
 
 ## 📚 API Documentation
-
+```
 ### Authentication
 
 All protected endpoints require JWT token in Authorization header:
 
+Authentication
+
+- Register
+- Login
+- JWT Authentication
+
+Career
+
+- Career Recommendation
+- Skill Gap Analysis
+- Learning Roadmap
+
+Profile
+
+- User Profile
+- Skill Management
 ```
-Authorization: Bearer <token>
+## Database
 ```
+The application stores:
 
-### User Routes
-
-#### Register User
-
-```
-POST /api/auth/register
-Content-Type: application/json
-
-{
-  "email": "user@example.com",
-  "password": "password123",
-  "fullName": "John Doe"
-}
-```
-
-#### Login
-
-```
-POST /api/auth/login
-Content-Type: application/json
-
-{
-  "email": "user@example.com",
-  "password": "password123"
-}
-```
-
-#### Get User Profile
-
-```
-GET /api/user/profile
-Authorization: Bearer <token>
-```
-
-#### Update Profile
-
-```
-PUT /api/user/profile
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "fullName": "John Updates",
-  "bio": "Aspiring developer",
-  "interests": ["coding", "AI"],
-  "personalityTraits": {"analytical": 0.8, "creative": 0.6}
-}
-```
-
-#### Add Skill
-
-```
-POST /api/user/skills
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "skillName": "Python",
-  "proficiencyLevel": "advanced"
-}
-```
-
-### Career Routes
-
-#### Get Recommendations
-
-```
-POST /api/career/recommend
-Authorization: Bearer <token>
-
-Response:
-{
-  "user_id": 1,
-  "careers": [
-    {
-      "career": "Software Engineer",
-      "score": 0.85,
-      "explanation": "...",
-      "growth_potential": "high"
-    }
-  ],
-  "timestamp": "2024-01-15T10:30:00"
-}
-```
-
-#### Analyze Skill Gap
-
-```
-POST /api/career/skill-gap
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "careerName": "Data Scientist"
-}
-
-Response:
-{
-  "career": "Data Scientist",
-  "user_skills": ["Python", "SQL"],
-  "missing_skills": [
-    {
-      "skill": "Machine Learning",
-      "importance": "high",
-      "estimated_time_to_learn": "6-12 months"
-    }
-  ],
-  "skill_match_percentage": 40.0
-}
-```
-
-#### Get Learning Roadmap
-
-```
-POST /api/career/roadmap
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "careerName": "Software Engineer"
-}
-
-Response:
-{
-  "career": "Software Engineer",
-  "short_term": [...],
-  "mid_term": [...],
-  "long_term": [...],
-  "estimated_total_months": 12
-}
-```
-
-## 🎨 Frontend Components
-
-### Dashboard
-- User profile overview
-- Top career recommendations
-- Quick action buttons
-
-### Career Recommendations
-- List of all career matches
-- Detail panel with skill analysis
-- Growth potential indicators
-
-### Skill Gap Analysis
-- Circular progress indicator
-- Current skills display
-- Missing skills with importance levels
-- Estimated learning time
-
-### Learning Roadmap
-- Short-term, mid-term, long-term phases
-- Structured timeline
-- Resource recommendations
-- Download/share options
-
-## 🔒 Security Features
-
-- JWT-based authentication
-- Password hashing (implement bcrypt in production)
-- CORS protection
-- SQL injection prevention (parameterized queries)
-- Input validation and sanitization
-- Rate limiting (implement in production)
-
-## 🚀 Performance Optimizations
-
-- Connection pooling in database
-- Caching for career data
-- Lazy loading of components
-- Optimized SQL queries with indexes
-- Gzip compression for responses
-
-## 📝 Database Schema
-
-### Users Table
-```sql
-- id (PK)
-- email (UNIQUE)
-- password
-- full_name
-- phone
-- bio
-- personality_traits (JSONB)
-- interests (TEXT[])
-- created_at
-- updated_at
-```
-
-### Skills Table
-```sql
-- id (PK)
-- name (UNIQUE)
-- category
-- description
-```
-
-### User Skills
-```sql
-- id (PK)
-- user_id (FK)
-- skill_id (FK)
-- skill_name
-- proficiency_level
-- years_of_experience
-```
-
-### Career Database
-```sql
-- id (PK)
-- career_name (UNIQUE)
-- description
-- required_skills (TEXT[])
-- average_salary
-- job_market_demand
-- growth_rate
-```
-
-### User Career Matches
-```sql
-- id (PK)
-- user_id (FK)
-- career_name
-- match_score
-- explanation
-- created_at
+- Users
+- Skills
+- Career Recommendations
+- Learning Roadmaps
+- User Profiles
 ```
 
 ## 🔧 ML Model Architecture
+```
+AI Recommendation Engine
 
-The recommendation engine uses:
+The recommendation engine evaluates:
 
-1. **Skill Matching** (60% weight)
-   - Compares user skills with career requirements
-   - Binary encoding of skills
-   - Weighted score based on proficiency levels
+- User Skills
+- Interests
+- Personality Traits
 
-2. **Interest Alignment** (40% weight)
-   - Maps user interests to career interests
-   - Vectorized interest representation
-
-3. **Personality Traits** (optional)
-   - Optional trait matching for better accuracy
-
+The model compares user profiles with career requirements to generate personalized recommendations and learning roadmaps.
+```
 ## 🧪 Testing
 
 Backend testing (Node.js):
@@ -522,26 +378,7 @@ VITE_API_URL=https://api.yourdomain.com
 VITE_ENV=production
 ```
 
-## 📞 Support
+## 👩‍💻 Author
+Veronika S
 
-For issues and questions:
-1. Check documentation
-2. Review API endpoints
-3. Check database schema
-4. Enable debug logging
-
-## 📜 License
-
-MIT License - See LICENSE file for details
-
-## 👥 Contributing
-
-1. Create feature branch
-2. Make changes
-3. Test thoroughly
-4. Submit pull request
-
----
-
-**Last Updated**: March 20, 2024
-**Version**: 1.0.0
+GitHub: https://github.com/Vero1410
