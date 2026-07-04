@@ -1,0 +1,257 @@
+/* Skill Gap Styles */
+
+.skillgap-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.skillgap-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.skillgap-header h1 {
+  font-size: 2rem;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.skillgap-header p {
+  color: #666;
+  margin: 0;
+}
+
+.skillgap-selectors {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.career-selector {
+  flex: 1;
+  min-width: 250px;
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.career-selector:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.skillgap-results {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gap-overview {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.progress-card {
+  display: inline-block;
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.progress-card h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+}
+
+.circular-progress {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+}
+
+.circular-progress svg {
+  transform: rotate(-90deg);
+}
+
+.progress-background {
+  stroke: #e0e0e0;
+  stroke-width: 6;
+  fill: none;
+}
+
+.progress-fill {
+  stroke: linear-gradient(90deg, #28a745, #20c997);
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.current-skills {
+  margin-bottom: 40px;
+}
+
+.current-skills h2,
+.missing-skills h2 {
+  color: #333;
+  margin: 0 0 20px 0;
+  border-bottom: 3px solid #28a745;
+  padding-bottom: 10px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.skill-badge {
+  padding: 12px 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  background: #d4edda;
+  color: #155724;
+  border: 2px solid #28a745;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.skill-badge.current::before {
+  content: "✓";
+  font-size: 1.2rem;
+}
+
+.checkmark {
+  font-size: 1.1rem;
+}
+
+.skills-table {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  background: #f0f0f0;
+  font-weight: bold;
+  color: #333;
+  border-bottom: 2px solid #ddd;
+}
+
+.table-header > div,
+.table-row > div {
+  padding: 15px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:hover {
+  background: #f9f9f9;
+}
+
+.skill-name {
+  color: #333;
+  font-weight: 500;
+}
+
+.importance-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.importance-badge.high {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.importance-badge.medium {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.importance-badge.low {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.col-time {
+  color: #666;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #f5c6cb;
+}

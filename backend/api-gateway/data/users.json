@@ -1,0 +1,59 @@
+{
+  "uva@gmail.com": {
+    "id": 1774355348,
+    "email": "uva@gmail.com",
+    "full_name": "uva",
+    "password_hash": "$2a$10$CzcJJL8XACMdodgnW/jmJOj4Nufpm1Y5HvPlVD5ocyskQi7al2Ng2",
+    "auth_provider": "local",
+    "created_at": "2026-03-24T12:29:08.627Z",
+    "updated_at": "2026-03-24T12:29:08.628Z"
+  },
+  "test1774358992@example.com": {
+    "id": 1774358992,
+    "email": "test1774358992@example.com",
+    "full_name": "Test User",
+    "password_hash": "$2a$10$PjfU4tYS9dHvL7qD9dpRGe3E6WfW4Y6/xYgA7S9hMrmGmmrkVztae",
+    "auth_provider": "local",
+    "created_at": "2026-03-24T13:29:52.565Z",
+    "updated_at": "2026-03-24T13:29:53.014Z",
+    "last_login": "2026-03-24T13:29:53.013Z"
+  },
+  "john.developer@example.com": {
+    "id": 1774359232,
+    "email": "john.developer@example.com",
+    "full_name": "John Developer",
+    "password_hash": "$2a$10$LfpAS5uukWYarq67BeloMOgJcWY5.SMcRTxaJWJu42bgcvFI6xGkO",
+    "auth_provider": "local",
+    "created_at": "2026-03-24T13:33:52.934Z",
+    "last_login": "2026-03-24T13:36:28.268Z",
+    "updated_at": "2026-03-24T13:36:28.269Z"
+  },
+  "john@example.com": {
+    "id": 1774359250,
+    "email": "john@example.com",
+    "full_name": "John Doe",
+    "password_hash": "$2a$10$IQsubw7XE0npvS6xwyg2Oem9lM1eVOjbKouJ7UOPeYEdpoko7dulO",
+    "auth_provider": "local",
+    "created_at": "2026-03-24T13:34:10.428Z",
+    "last_login": "2026-03-24T13:34:10.684Z",
+    "updated_at": "2026-03-24T13:34:10.685Z"
+  },
+  "vish@gmail.com": {
+    "id": 1774359497,
+    "email": "vish@gmail.com",
+    "full_name": "vish",
+    "password_hash": "$2a$10$5nqCtfmgD5sWBv8m.gp.Ye0ewbcOe9JMraDQ16COJDQr1PcI19WLm",
+    "auth_provider": "local",
+    "created_at": "2026-03-24T13:38:17.626Z",
+    "updated_at": "2026-03-24T13:38:17.626Z"
+  },
+  "ree@gmail.com": {
+    "id": 1774410870,
+    "email": "ree@gmail.com",
+    "full_name": "ree",
+    "password_hash": "$2a$10$NJ6MzlErV.8LoSz0A3upIujaYmrl5MbShKcxH.xiZ1VDNezmZCZ0S",
+    "auth_provider": "local",
+    "created_at": "2026-03-25T03:54:30.143Z",
+    "updated_at": "2026-03-25T03:54:30.146Z"
+  }
+}

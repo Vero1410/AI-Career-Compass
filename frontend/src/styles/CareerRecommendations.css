@@ -1,0 +1,227 @@
+/* Career Recommendations Styles */
+
+.recommendations-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.recommendations-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 30px 0;
+}
+
+.recommendations-header h1 {
+  font-size: 2rem;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.recommendations-header p {
+  font-size: 1rem;
+  color: #666;
+}
+
+.recommendations-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.careers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.career-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.career-card:hover {
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+  transform: translateX(5px);
+}
+
+.career-card.active {
+  background: #e7f3ff;
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.career-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.career-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.growth-badge {
+  background: #d4edda;
+  color: #155724;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.score-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.score-bar {
+  flex: 1;
+  background: #e0e0e0;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.score-fill {
+  background: linear-gradient(90deg, #28a745, #20c997);
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.score-value {
+  min-width: 40px;
+  text-align: right;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.career-explanation {
+  margin: 0;
+  color: #555;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.details-panel {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.career-details h2 {
+  color: #333;
+  border-bottom: 3px solid #007bff;
+  padding-bottom: 15px;
+  margin: 0 0 25px 0;
+}
+
+.detail-section {
+  margin-bottom: 25px;
+}
+
+.detail-section h3 {
+  color: #333;
+  font-size: 1.1rem;
+  margin: 0 0 15px 0;
+}
+
+.detail-section h4 {
+  color: #555;
+  font-size: 0.95rem;
+  margin: 10px 0 8px 0;
+}
+
+.detail-section p {
+  color: #666;
+  line-height: 1.6;
+  margin: 5px 0;
+}
+
+.skills-list,
+.missing-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  background: #e7f3ff;
+  color: #0056b3;
+}
+
+.skill-tag.skill-have {
+  background: #d4edda;
+  color: #155724;
+}
+
+.missing-skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #fff3cd;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.skill-name {
+  font-weight: bold;
+  color: #333;
+}
+
+.skill-importance {
+  padding: 4px 8px;
+  background: #ffc107;
+  color: white;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.learning-time {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.no-selection {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 30px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.error {
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 8px;
+}

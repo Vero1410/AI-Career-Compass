@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: ai-career-compass-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ai_career_compass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Node.js API Gateway
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: ai-career-compass-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: postgres
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_NAME: ai_career_compass
+      ML_SERVICE_URL: http://ml-service:8000
+      JWT_SECRET: your_jwt_secret_key_here
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend/api-gateway/src:/app/src
+    command: npm run dev
+
+  # FastAPI ML Service
+  ml-service:
+    build:
+      context: ./backend/ml-service
+      dockerfile: Dockerfile
+    container_name: ai-career-compass-ml
+    ports:
+      - "8000:8000"
+    environment:
+      ML_SERVICE_PORT: 8000
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/ai_career_compass
+      DEBUG: "True"
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend/ml-service/app:/app/app
+    command: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-career-compass-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3000/api
+    volumes:
+      - ./frontend/src:/app/src
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: ai-career-compass-network
