@@ -186,7 +186,7 @@ Analytics Dashboard
 
 #### Clone Repository
 ```bash
-git clone <repository-url>
+git clone https://github.com/Vero1410/AI-Career-Compass.git
 cd ai-career-compass
 ```
 
